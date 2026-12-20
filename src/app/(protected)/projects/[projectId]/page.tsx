@@ -6,15 +6,16 @@ import Link from "next/link";
 
 import {
   ArrowLeft,
-  ClipboardList,
   LoaderCircle,
-  Users,
 } from "lucide-react";
 
 import {
   apiRequest,
   getErrorMessage,
 } from "@/lib/client-api";
+
+import TaskBoard from "@/components/projects/task-board";
+import ProjectMembers from "@/components/projects/project-members";
 
 import type { Project } from "@/types/project";
 
@@ -73,10 +74,7 @@ export default function ProjectDetailPage() {
   if (error || !project) {
     return (
       <div className="ui-card space-y-4">
-        <p
-          role="alert"
-          className="text-sm text-red-600"
-        >
+        <p role="alert" className="text-sm text-red-600">
           {error || "Project not found."}
         </p>
 
@@ -110,49 +108,20 @@ export default function ProjectDetailPage() {
           {project.description || "No description"}
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-5 text-sm text-slate-500">
-          <span className="flex items-center gap-2">
-            <Users size={17} />
-            {project.members.length} members
-          </span>
-
-          <span className="flex items-center gap-2">
-            <ClipboardList size={17} />
-            {project._count.tasks} tasks
-          </span>
-        </div>
+        <p className="mt-3 text-xs text-slate-500">
+          Owned by {project.owner.name}
+        </p>
       </header>
 
-      <div className="ui-card">
-        <h2 className="mb-4 font-semibold">
-          Project members
-        </h2>
+      <TaskBoard
+        key={project.id}
+        project={project}
+      />
 
-        <div className="divide-y divide-slate-100">
-          {project.members.map((member) => (
-            <div
-              key={member.userId}
-              className="flex items-center justify-between gap-3 py-3"
-            >
-              <div className="min-w-0">
-                <p className="truncate text-sm font-medium">
-                  {member.user.name}
-                </p>
-
-                <p className="truncate text-xs text-slate-500">
-                  {member.user.email}
-                </p>
-              </div>
-
-              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">
-                {member.userId === project.ownerId
-                  ? "Owner"
-                  : "Member"}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+      <ProjectMembers
+        project={project}
+        onChange={setProject}
+      />
     </section>
   );
 }
