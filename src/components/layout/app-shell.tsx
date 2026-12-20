@@ -15,6 +15,7 @@ import {
   LayoutGrid,
   LogOut,
   LoaderCircle,
+  Users,
 } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
@@ -103,18 +104,32 @@ export default function AppShell({
           </div>
 
           <nav className="flex gap-2 p-4 lg:flex-1 lg:flex-col">
-            <Link
-              href="/dashboard"
-              className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${
-                projectsActive
-                  ? "bg-indigo-600 text-white"
-                  : "text-slate-400 hover:bg-slate-800 hover:text-white"
-              }`}
-            >
-              <LayoutGrid size={19} />
-              Projects
-            </Link>
-          </nav>
+  <Link
+    href="/dashboard"
+    className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${
+      projectsActive
+        ? "bg-indigo-600 text-white"
+        : "text-slate-400 hover:bg-slate-800 hover:text-white"
+    }`}
+  >
+    <LayoutGrid size={19} />
+    Projects
+  </Link>
+
+  {user.role === "ADMIN" && (
+    <Link
+      href="/admin/users"
+      className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${
+        pathname.startsWith("/admin")
+          ? "bg-indigo-600 text-white"
+          : "text-slate-400 hover:bg-slate-800 hover:text-white"
+      }`}
+    >
+      <Users size={19} />
+      Users
+    </Link>
+  )}
+</nav>
 
           <div className="border-t border-slate-800 p-4">
             <div className="mb-4 flex items-center gap-3">
