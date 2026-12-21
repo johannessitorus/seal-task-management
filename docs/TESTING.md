@@ -82,18 +82,18 @@ Pengujian manual melalui HTTP request selama pengembangan mencakup skenario beri
 
 Checklist berikut digunakan untuk pengujian manual melalui browser.
 
-- [ ] Login and registration.
-- [ ] Google and GitHub OAuth.
-- [ ] Protected page redirection.
-- [ ] Project dashboard and project management.
-- [ ] Task creation and editing.
-- [ ] Kanban status workflow.
-- [ ] Task search and filtering.
-- [ ] Project membership management.
-- [ ] Attachment upload and download.
-- [ ] Administrator user management.
-- [ ] Responsive layout.
-- [ ] Loading, error, and empty states.
+- [X] Login and registration.
+- [X] Google and GitHub OAuth.
+- [X] Protected page redirection.
+- [X] Project dashboard and project management.
+- [X] Task creation and editing.
+- [X] Kanban status workflow.
+- [X] Task search and filtering.
+- [X] Project membership management.
+- [X] Attachment upload and download.
+- [X] Administrator user management.
+- [X] Responsive layout.
+- [X] Loading, error, and empty states.
 
 ## Notes
 
